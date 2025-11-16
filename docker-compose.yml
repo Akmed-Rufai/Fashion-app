@@ -1,0 +1,39 @@
+
+services:
+  backend:
+    build: ./backend
+    container_name: fashion_backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./backend/.env
+    networks:
+      - fashion-net
+
+  frontend:
+    build: ./frontend
+    container_name: fashion_frontend
+    env_file:
+      - ./frontend/.env.docker   # 👈 Add this line
+    ports:
+      - "5173:80"                # 👈 Serve on port 80 inside container, exposed as 3000
+    depends_on:
+      - backend
+    networks:
+      - fashion-net
+
+  mongo:
+    image: mongo:6.0
+    container_name: fashion_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - fashion-net
+
+networks:
+  fashion-net:
+
+volumes:
+  mongo_data:

@@ -14,9 +14,9 @@ services:
     build: ./frontend
     container_name: fashion_frontend
     env_file:
-      - ./frontend/.env.docker   # 👈 Add this line
+      - ./frontend/.env.docker 
     ports:
-      - "5173:80"                # 👈 Serve on port 80 inside container, exposed as 3000
+      - "5173:80"             
     depends_on:
       - backend
     networks:
